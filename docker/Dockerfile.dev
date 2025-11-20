@@ -1,0 +1,18 @@
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+# Use npm install for development instead of npm ci
+RUN npm install -g pnpm 
+RUN pnpm install
+
+# Copy the rest of the application
+COPY . .
+
+# Expose the development port
+EXPOSE 3000
+
+# Use development command
+CMD ["npm", "run", "dev"] 
